@@ -1,0 +1,49 @@
+# Dotfiles for macOS and Ubuntu
+
+# macOS
+.DS_Store
+.AppleDouble/
+.LSOverride
+._*
+.Spotlight-V100/
+.Trashes/
+.fseventsd/
+
+# Linux desktop metadata
+.directory
+.Trash-*/
+
+# Editor backups, swap files and temporary files
+*~
+\#*#
+.#*
+*.swp
+*.swo
+*.tmp
+*.bak
+
+# Shell history and per-machine shell state
+.bash_history
+.zsh_history
+.zsh_sessions/
+
+
+# Caches and runtime state
+.cache/
+**/.local/state/
+**/.config/configstore/
+
+# Compiled Emacs Lisp
+*.elc
+*.eln
+
+# tmux session state and downloaded plugin copies
+**/.tmux/plugins/
+**/.tmux/resurrect/
+**/.config/tmux/plugins/
+**/.config/tmux/resurrect/
+
+
+# Machine-specific overrides (keep sanitized examples instead)
+*.local
+*.local.el
