@@ -1,18 +1,37 @@
 ;;; init.el -*- lexical-binding: t; -*-
 (setq native-comp-async-report-warnings-errors 'silent)
 
+
 ;; Suppress missing lexical-binding cookie warnings
 (add-to-list 'warning-suppress-types
              '(files missing-lexbind-cookie))
 
+
+
+;; load markdown mode by default
+(require 'markdown-mode)
+(add-to-list 'auto-mode-alist '("\\.md\\'" . markdown-mode))
+
+;; Highlight cursor location
+(use-package pulsar
+  :ensure t
+  :config
+  (pulsar-global-mode 1))
+
+
+
 ;; neotree
+
 (require 'neotree)
+
 (setq neo-theme 'arrow
       neo-window-width 30
       neo-smart-open t
       neo-show-hidden-files t)
 
 (global-set-key [f8] #'neotree-toggle)
+
+
 
 ;; Startup
 (setq inhibit-startup-message t
@@ -40,7 +59,10 @@
 (global-set-key [f11] #'toggle-frame-fullscreen)
 
 ;; Line numbers (optional)
-(add-hook 'prog-mode-hook #'display-line-numbers-mode)
+;;(add-hook 'prog-mode-hook #'display-line-numbers-mode)
+(global-display-line-numbers-mode 1)
+
+
 
 ;; Package management
 (require 'package)
@@ -50,3 +72,4 @@
 ;; Enable disabled commands
 (put 'set-goal-column 'disabled nil)
 (put 'upcase-region 'disabled nil)
+
